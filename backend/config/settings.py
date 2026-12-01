@@ -83,8 +83,20 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# SQLite by default; set DATABASE_ENGINE=postgresql (+ DATABASE_NAME/USER/PASSWORD/HOST/PORT) in production.
-if env("DATABASE_ENGINE") == "postgresql":
+# SQLite by default; set DATABASE_ENGINE=mysql or postgresql (+ DATABASE_NAME/USER/PASSWORD/HOST/PORT) in production.
+if env("DATABASE_ENGINE") == "mysql":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": env("DATABASE_NAME"),
+            "USER": env("DATABASE_USER"),
+            "PASSWORD": env("DATABASE_PASSWORD"),
+            "HOST": env("DATABASE_HOST", "127.0.0.1"),
+            "PORT": env("DATABASE_PORT", "3306"),
+            "OPTIONS": {"charset": "utf8mb4", "init_command": "SET sql_mode='STRICT_TRANS_TABLES'"},
+        }
+    }
+elif env("DATABASE_ENGINE") == "postgresql":
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
