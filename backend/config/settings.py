@@ -85,6 +85,15 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # SQLite by default; set DATABASE_ENGINE=mysql or postgresql (+ DATABASE_NAME/USER/PASSWORD/HOST/PORT) in production.
 if env("DATABASE_ENGINE") == "mysql":
+    try:
+        import MySQLdb  # noqa: F401  (mysqlclient, if installed)
+    except ImportError:
+        # PyMySQL: pure Python, installs without system packages. It reports an old mysqlclient
+        # version, which Django refuses, so present it as the minimum version Django accepts.
+        import pymysql
+
+        pymysql.version_info = (2, 2, 1, "final", 0)
+        pymysql.install_as_MySQLdb()
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
