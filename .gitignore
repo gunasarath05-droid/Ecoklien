@@ -1,0 +1,9 @@
+# Safety net (sub-folders have their own .gitignore too)
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
