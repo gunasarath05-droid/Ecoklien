@@ -7,3 +7,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# The website lives in its own repo: ec4you-digital-marketing-creator/Ecoklien_Frontend
+frontend/
