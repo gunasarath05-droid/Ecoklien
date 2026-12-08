@@ -5,6 +5,9 @@ import { Base_Url } from "./src/components/BaseUrl.js";
 const backend = new URL(Base_Url);
 
 const nextConfig: NextConfig = {
+  // Self-contained build (.next/standalone/server.js): built in GitHub Actions and copied to the VPS
+  // as a release folder, so the live site keeps running while a new version is built.
+  output: "standalone",
   turbopack: {
     rules: {
       "*.css": {

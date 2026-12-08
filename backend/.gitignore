@@ -8,3 +8,5 @@ staticfiles/
 tools/site-content.json
 gunicorn.pid
 gunicorn-*.log
+data.json
+deploy-data.zip
