@@ -24,6 +24,7 @@ jobs:
         working-directory: frontend
     steps:
       - name: Check secrets
+        working-directory: .
         env:
           HAS_KEY: ${{ secrets.VPS_SSH_KEY != '' && secrets.VPS_HOST != '' }}
         run: |
